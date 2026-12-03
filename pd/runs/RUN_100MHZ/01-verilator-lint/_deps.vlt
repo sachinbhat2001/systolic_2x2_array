@@ -1,0 +1,5 @@
+`verilator_config
+lint_off -rule DECLFILENAME
+lint_off -rule EOFNEWLINE
+lint_off -rule UNDRIVEN -file "/repo/pd/runs/RUN_100MHZ/tmp/67412e0da8494017abd87a245c412723.bb.v"
+lint_off -rule UNUSEDSIGNAL -file "/repo/pd/runs/RUN_100MHZ/tmp/67412e0da8494017abd87a245c412723.bb.v"

@@ -1,0 +1,125 @@
+Reading timing models for corner nom_tt_025C_1v80…
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/pdk/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading timing models for corner nom_ff_n40C_1v95…
+Reading timing library for the 'nom_ff_n40C_1v95' corner at '/pdk/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+Reading timing models for corner nom_ss_100C_1v60…
+Reading timing library for the 'nom_ss_100C_1v60' corner at '/pdk/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+Reading OpenROAD database at '/repo/pd/runs/RUN_100MHZ/33-openroad-detailedplacement/systolic_2x2.odb'…
+Reading design constraints file at '/repo/pd/constraints.sdc'…
+[WARNING STA-0441] set_input_delay relative to a clock defined on the same port/pin not allowed.
+[WARNING STA-0441] set_input_delay relative to a clock defined on the same port/pin not allowed.
+[INFO] No information on clock propagation in input SDC file-- propagating all clocks.
+[INFO] Setting RC values…
+[INFO] Configuring cts characterization…
+[INFO] Performing clock tree synthesis…
+[INFO] Looking for the following net(s): clk
+[INFO] Running Clock Tree Synthesis…
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_2
+                    sky130_fd_sc_hd__clkbuf_4
+                    sky130_fd_sc_hd__clkbuf_8
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 112 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 3 buffer(s) types.
+[INFO CTS-0200] 0 placement blockages have been identified.
+[INFO CTS-0201] 0 placed hard macros will be treated like blockages.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 112.
+[INFO CTS-0029]  Sinks will be clustered in groups of up to 25 and with maximum cluster diameter of 50.0 um.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0023]  Original sink region: [(13995, 17620), (233485, 243500)].
+[INFO CTS-0024]  Normalized sink region: [(1.02904, 1.29559), (17.168, 17.9044)].
+[INFO CTS-0025]     Width:  16.1390.
+[INFO CTS-0026]     Height: 16.6088.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 56
+    Sub-region size: 16.1390 X 8.3044
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 28
+    Sub-region size: 8.0695 X 8.3044
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 14
+    Sub-region size: 8.0695 X 4.1522
+[INFO CTS-0034]     Segment length (rounded): 2.
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 112.
+[INFO CTS-0018]     Created 9 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 2.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 2.
+[INFO CTS-0015]     Created 9 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 9:1, 12:2, 14:1, 15:1, 16:1, 17:2..
+[INFO CTS-0017]     Max level of the clock tree: 3.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 119
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0101]  Average sink wire length 366.54 um
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0207]  Leaf load cells 7
+[INFO] Repairing long wires on clock nets…
+[INFO RSZ-0058] Using max wire length 6335um.
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                               174     653.13
+  Tap cell                                801    1002.21
+  Clock buffer                             12     253.99
+  Timing Repair Buffer                    114     893.36
+  Inverter                                 45     201.44
+  Clock inverter                            4      26.28
+  Sequential cell                         112    2349.75
+  Multi-Input combinational cell         2052   14761.66
+  Total                                  3314   20141.82
+Writing OpenROAD database to '/repo/pd/runs/RUN_100MHZ/34-openroad-cts/systolic_2x2.odb'…
+Writing netlist to '/repo/pd/runs/RUN_100MHZ/34-openroad-cts/systolic_2x2.nl.v'…
+Writing powered netlist to '/repo/pd/runs/RUN_100MHZ/34-openroad-cts/systolic_2x2.pnl.v'…
+Writing layout to '/repo/pd/runs/RUN_100MHZ/34-openroad-cts/systolic_2x2.def'…
+Writing timing constraints to '/repo/pd/runs/RUN_100MHZ/34-openroad-cts/systolic_2x2.sdc'…
+[INFO] Legalizing…
+Placement Analysis
+---------------------------------
+total displacement        108.1 u
+average displacement        0.0 u
+max displacement            7.4 u
+original HPWL           39162.7 u
+legalized HPWL          40849.3 u
+delta HPWL                    4 %
+
+[INFO DPL-0020] Mirrored 940 instances
+[INFO DPL-0021] HPWL before           40849.3 u
+[INFO DPL-0022] HPWL after            39246.5 u
+[INFO DPL-0023] HPWL delta               -3.9 %
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                               174     653.13
+  Tap cell                                801    1002.21
+  Clock buffer                             12     253.99
+  Timing Repair Buffer                    114     893.36
+  Inverter                                 45     201.44
+  Clock inverter                            4      26.28
+  Sequential cell                         112    2349.75
+  Multi-Input combinational cell         2052   14761.66
+  Total                                  3314   20141.82
+Writing OpenROAD database to '/repo/pd/runs/RUN_100MHZ/34-openroad-cts/systolic_2x2.odb'…
+Writing netlist to '/repo/pd/runs/RUN_100MHZ/34-openroad-cts/systolic_2x2.nl.v'…
+Writing powered netlist to '/repo/pd/runs/RUN_100MHZ/34-openroad-cts/systolic_2x2.pnl.v'…
+Writing layout to '/repo/pd/runs/RUN_100MHZ/34-openroad-cts/systolic_2x2.def'…
+Writing timing constraints to '/repo/pd/runs/RUN_100MHZ/34-openroad-cts/systolic_2x2.sdc'…
+%OL_CREATE_REPORT cts.rpt
+[INFO CTS-0003] Total number of Clock Roots: 1.
+[INFO CTS-0004] Total number of Buffers Inserted: 9.
+[INFO CTS-0005] Total number of Clock Subnets: 9.
+[INFO CTS-0006] Total number of Sinks: 112.
+%OL_END_REPORT

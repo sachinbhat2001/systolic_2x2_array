@@ -1,0 +1,18 @@
+%Warning-UNUSEDSIGNAL: /repo/rtl/systolic_2x2.v:17:40: Signal is not used: 'a0_to_end'
+                                                     : ... note: In instance 'systolic_2x2'
+   17 |     wire signed [DATA_W-1:0] a0_to_01, a0_to_end;
+      |                                        ^~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.018
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: /repo/rtl/systolic_2x2.v:18:40: Signal is not used: 'a1_to_end'
+                                                     : ... note: In instance 'systolic_2x2'
+   18 |     wire signed [DATA_W-1:0] a1_to_11, a1_to_end;
+      |                                        ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /repo/rtl/systolic_2x2.v:19:40: Signal is not used: 'b0_to_end'
+                                                     : ... note: In instance 'systolic_2x2'
+   19 |     wire signed [DATA_W-1:0] b0_to_10, b0_to_end;
+      |                                        ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /repo/rtl/systolic_2x2.v:20:40: Signal is not used: 'b1_to_end'
+                                                     : ... note: In instance 'systolic_2x2'
+   20 |     wire signed [DATA_W-1:0] b1_to_11, b1_to_end;
+      |                                        ^~~~~~~~~

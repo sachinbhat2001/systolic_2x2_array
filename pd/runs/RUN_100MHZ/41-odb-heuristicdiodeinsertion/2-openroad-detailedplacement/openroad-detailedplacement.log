@@ -1,0 +1,38 @@
+Reading OpenROAD database at '/repo/pd/runs/RUN_100MHZ/41-odb-heuristicdiodeinsertion/1-odb-fuzzydiodeplacement/systolic_2x2.odb'…
+Reading library file at '/pdk/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading design constraints file at '/repo/pd/constraints.sdc'…
+[WARNING STA-0441] set_input_delay relative to a clock defined on the same port/pin not allowed.
+[WARNING STA-0441] set_input_delay relative to a clock defined on the same port/pin not allowed.
+[INFO] No information on clock propagation in input SDC file-- propagating all clocks.
+Placement Analysis
+---------------------------------
+total displacement       2544.4 u
+average displacement        0.5 u
+max displacement           12.9 u
+original HPWL           40635.9 u
+legalized HPWL          42502.1 u
+delta HPWL                    5 %
+
+[INFO DPL-0020] Mirrored 1133 instances
+[INFO DPL-0021] HPWL before           42502.1 u
+[INFO DPL-0022] HPWL after            40820.3 u
+[INFO DPL-0023] HPWL delta               -4.0 %
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                               174     653.13
+  Tap cell                                801    1002.21
+  Antenna cell                           1254    3138.01
+  Clock buffer                             12     253.99
+  Timing Repair Buffer                    180    1545.23
+  Inverter                                 45     201.44
+  Clock inverter                            4      26.28
+  Sequential cell                         112    2352.26
+  Multi-Input combinational cell         2054   15432.30
+  Total                                  4636   24604.85
+Writing OpenROAD database to '/repo/pd/runs/RUN_100MHZ/41-odb-heuristicdiodeinsertion/2-openroad-detailedplacement/systolic_2x2.odb'…
+Writing netlist to '/repo/pd/runs/RUN_100MHZ/41-odb-heuristicdiodeinsertion/2-openroad-detailedplacement/systolic_2x2.nl.v'…
+Writing powered netlist to '/repo/pd/runs/RUN_100MHZ/41-odb-heuristicdiodeinsertion/2-openroad-detailedplacement/systolic_2x2.pnl.v'…
+Writing layout to '/repo/pd/runs/RUN_100MHZ/41-odb-heuristicdiodeinsertion/2-openroad-detailedplacement/systolic_2x2.def'…
+Writing timing constraints to '/repo/pd/runs/RUN_100MHZ/41-odb-heuristicdiodeinsertion/2-openroad-detailedplacement/systolic_2x2.sdc'…
