@@ -92,7 +92,7 @@ grep -iE "error|violation|wns|tns|drc|lvs|antenna" runs/RUN_100MHZ/docker_op.txt
 Check multiplexer cells in the 100 MHz netlist (confirming `sky130_fd_sc_hd__mux2_1` is absent after timing-driven upsizing/restructuring):
 
 ```bash
-cd /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd
+cd systolic_2x2_array/pd
 grep -oE '\b(sky130_fd_sc_hd__mux[a-zA-Z0-9_]+)\b' runs/RUN_100MHZ/final/nl/*.v | sort | uniq -c
 ```
 
@@ -102,7 +102,7 @@ grep -oE '\b(sky130_fd_sc_hd__mux[a-zA-Z0-9_]+)\b' runs/RUN_100MHZ/final/nl/*.v 
 2. **Open the 100 MHz GDS in KLayout:**
 
 ```bash
-open -a KLayout /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_100MHZ/final/gds/systolic_2x2.gds
+open -a KLayout systolic_2x2_array/pd/runs/RUN_100MHZ/final/gds/systolic_2x2.gds
 ```
 
 3. **Capture Matching Views:** Select `systolic_2x2` in the left **Cells** panel, set hierarchy levels (`0` to `2` or `*`), press `F2` (Zoom Fit) for full-die framing, and capture leaf/logic cell views into `screenshots/`.
