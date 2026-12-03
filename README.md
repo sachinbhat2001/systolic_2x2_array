@@ -6,7 +6,7 @@ End-to-end RTL-to-GDSII physical design benchmark for the `systolic_2x2` systoli
 
 ```text
 systolic_2x2_array/
-├── README.md                                       # Save this file here on bench/systolic-2x2-100mhz
+├── README.md                                       
 ├── screenshots/
 │   ├── 01_klayout_full_100mhz.png
 │   ├── 01_klayout_full_100MHz_01.png
@@ -129,15 +129,3 @@ open -a KLayout /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_10
 | Compound AOI Cell | ![100 MHz AI22OI_2](screenshots/sky130_fd_sc_hd__ai22oi_2_100MHz.png) | Compound `ai22oi_2` standard cell at 100 MHz |
 | Clock Inverter Cell | ![100 MHz CLKINv_2](screenshots/sky130_fd_sc_hd__clkinv_2_100MHz.png) | Clock inverter cell (`clkinv_2`) at 100 MHz |
 
-## Commit & Push Workflow (`bench/systolic-2x2-100mhz`)
-
-```bash
-cd /Users/sachinbhatgopalakrishna/systolic_2x2_array
-git checkout bench/systolic-2x2-100mhz
-mkdir -p screenshots
-# Place this file at ./README.md and copy your 100 MHz PNGs into screenshots/
-git add README.md screenshots/ pd/runs/RUN_100MHZ/
-git status
-git commit -m "Update 100 MHz README screenshot filenames"
-git push -u origin bench/systolic-2x2-100mhz
-```
