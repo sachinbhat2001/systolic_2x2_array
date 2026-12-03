@@ -37,7 +37,7 @@ systolic_2x2_array/
 ### 1. Clone the Repository and Checkout `bench/systolic-2x2-100mhz`
 
 ```bash
-git clone <YOUR_REPO_URL> systolic_2x2_array
+git clone https://github.com/sachinbhat2001/systolic_2x2_array.git
 cd systolic_2x2_array
 git checkout bench/systolic-2x2-100mhz
 ```
