@@ -1,0 +1,11 @@
+design__instance__count: 4462
+design__instance__area: 23951.7
+design__io: 117
+timing__setup__ws: -2.700367117457936
+timing__setup__tns: -21.134321557678476
+timing__hold__ws: 0.3735309389744803
+timing__hold__tns: 0
+power__total: 0.004965807776898146
+power__internal__total: 0.002393862698227167
+power__switching__total: 0.0025719222612679005
+power__leakage__total: 2.289054634729837e-08
