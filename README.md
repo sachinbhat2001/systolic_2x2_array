@@ -67,7 +67,7 @@ Verify that `pd/config_100mhz.json` sets `"PDK": "sky130A"` and `"CLOCK_PERIOD":
 Execute all stages of LibreLane inside `ghcr.io/librelane/librelane:2.4.13` with the repository and `$HOME/.ciel` mounted, saving the full log to `docker_op.txt`:
 
 ```bash
-cd /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd
+cd systolic_2x2_array/pd
 mkdir -p runs/RUN_100MHZ
 
 docker run --rm \
@@ -82,7 +82,7 @@ docker run --rm \
 ### 5. Verify Metrics, Final GDSII, Netlist & Signoff Checks
 
 ```bash
-cd /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd
+cd systolic_2x2_array/pd
 
 ls -lh runs/RUN_100MHZ/final/gds/ runs/RUN_100MHZ/final/nl/
 cat runs/RUN_100MHZ/final/metrics.json
