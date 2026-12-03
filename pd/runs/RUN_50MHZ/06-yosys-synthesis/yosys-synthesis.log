@@ -1,0 +1,1276 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2024  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)
+Loaded SDC plugin
+
+1. Executing Liberty frontend: /Users/sachinbhatgopalakrishna/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+[INFO] Using SDC file '/Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_2026-12-02_18-42-58/06-yosys-synthesis/synthesis.abc.sdc' for ABC…
+
+2. Executing Verilog-2005 frontend: /Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v
+Parsing SystemVerilog input from `/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v' to AST representation.
+Storing AST representation for module `$abstract\mac_pe'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/systolic_2x2.v
+Parsing SystemVerilog input from `/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/systolic_2x2.v' to AST representation.
+Storing AST representation for module `$abstract\systolic_2x2'.
+Successfully finished Verilog frontend.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+
+5. Executing AST frontend in derive mode using pre-parsed AST for module `\systolic_2x2'.
+Generating RTLIL representation for module `\systolic_2x2'.
+
+5.1. Analyzing design hierarchy..
+Top module:  \systolic_2x2
+Parameter \DATA_W = 8
+Parameter \ACC_W = 20
+
+5.2. Executing AST frontend in derive mode using pre-parsed AST for module `\mac_pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 20
+Generating RTLIL representation for module `$paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 20
+Found cached RTLIL representation for module `$paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 20
+Found cached RTLIL representation for module `$paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 20
+Found cached RTLIL representation for module `$paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe'.
+
+5.3. Analyzing design hierarchy..
+Top module:  \systolic_2x2
+Used module:     $paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe
+
+5.4. Analyzing design hierarchy..
+Top module:  \systolic_2x2
+Used module:     $paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe
+Removing unused module `$abstract\systolic_2x2'.
+Removing unused module `$abstract\mac_pe'.
+Removed 2 unused modules.
+Renaming module systolic_2x2 to systolic_2x2.
+
+6. Generating Graphviz representation of design.
+Writing dot description to `/Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_2026-12-02_18-42-58/06-yosys-synthesis/hierarchy.dot'.
+Dumping module systolic_2x2 to page 1.
+
+7. Executing TRIBUF pass.
+
+8. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1. Analyzing design hierarchy..
+Top module:  \systolic_2x2
+Used module:     $paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe
+
+8.2. Analyzing design hierarchy..
+Top module:  \systolic_2x2
+Used module:     $paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe
+Removed 0 unused modules.
+
+9. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+10. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:17$2 in module $paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe.
+Removed a total of 0 dead cases.
+
+11. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 3 redundant assignments.
+Promoted 0 assignments to connections.
+
+12. Executing PROC_INIT pass (extract init attributes).
+
+13. Executing PROC_ARST pass (detect async resets in processes).
+
+14. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+15. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe.$proc$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:17$2'.
+     1/3: $0\acc_out[19:0]
+     2/3: $0\b_out[7:0]
+     3/3: $0\a_out[7:0]
+
+16. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+17. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe.\a_out' using process `$paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe.$proc$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:17$2'.
+  created $dff cell `$procdff$16' with positive edge clock.
+Creating register for signal `$paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe.\b_out' using process `$paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe.$proc$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:17$2'.
+  created $dff cell `$procdff$17' with positive edge clock.
+Creating register for signal `$paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe.\acc_out' using process `$paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe.$proc$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:17$2'.
+  created $dff cell `$procdff$18' with positive edge clock.
+
+18. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+19. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `$paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe.$proc$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:17$2'.
+Removing empty process `$paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe.$proc$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:17$2'.
+Cleaned up 2 empty switches.
+
+20. Executing CHECK pass (checking for obvious problems).
+Checking module systolic_2x2...
+Checking module $paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe...
+Found and reported 0 problems.
+
+21. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+Optimizing module $paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe.
+
+22. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$06b5b8920ccde8e37797611c4ae822e66900a7a0\mac_pe.
+<suppressed ~4 debug messages>
+
+23. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+Removed 8 unused cells and 36 unused wires.
+<suppressed ~9 debug messages>
+
+25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_2x2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_2x2.
+Performed a total of 0 changes.
+
+29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+30. Executing OPT_DFF pass (perform DFF optimizations).
+
+31. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~8 debug messages>
+
+32. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+33. Rerunning OPT passes. (Maybe there is more to do…)
+
+34. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_2x2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+35. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_2x2.
+Performed a total of 0 changes.
+
+36. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+37. Executing OPT_DFF pass (perform DFF optimizations).
+
+38. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+
+39. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+40. Executing FSM pass (extract and optimize FSM).
+
+40.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+40.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+40.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+40.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+
+40.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+40.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+40.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+40.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+41. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+42. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+43. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_2x2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+44. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_2x2.
+Performed a total of 0 changes.
+
+45. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+46. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\pe11.$procdff$18 ($dff) from module systolic_2x2 (D = $flatten\pe11.$procmux$5_Y, Q = \pe11.acc_out, rval = 20'00000000000000000000).
+Adding SRST signal on $flatten\pe10.$procdff$18 ($dff) from module systolic_2x2 (D = $flatten\pe10.$procmux$5_Y, Q = \pe10.acc_out, rval = 20'00000000000000000000).
+Adding SRST signal on $flatten\pe10.$procdff$16 ($dff) from module systolic_2x2 (D = \a1_in, Q = \pe10.a_out, rval = 8'00000000).
+Adding SRST signal on $flatten\pe01.$procdff$18 ($dff) from module systolic_2x2 (D = $flatten\pe01.$procmux$5_Y, Q = \pe01.acc_out, rval = 20'00000000000000000000).
+Adding SRST signal on $flatten\pe01.$procdff$17 ($dff) from module systolic_2x2 (D = \b1_in, Q = \pe01.b_out, rval = 8'00000000).
+Adding SRST signal on $flatten\pe00.$procdff$18 ($dff) from module systolic_2x2 (D = $flatten\pe00.$procmux$5_Y, Q = \pe00.acc_out, rval = 20'00000000000000000000).
+Adding SRST signal on $flatten\pe00.$procdff$17 ($dff) from module systolic_2x2 (D = \b0_in, Q = \pe00.b_out, rval = 8'00000000).
+Adding SRST signal on $flatten\pe00.$procdff$16 ($dff) from module systolic_2x2 (D = \a0_in, Q = \pe00.a_out, rval = 8'00000000).
+
+47. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+Removed 8 unused cells and 8 unused wires.
+<suppressed ~9 debug messages>
+
+48. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+49. Rerunning OPT passes. (Maybe there is more to do…)
+
+50. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_2x2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+51. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_2x2.
+Performed a total of 0 changes.
+
+52. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+53. Executing OPT_DFF pass (perform DFF optimizations).
+
+54. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+
+55. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+56. Executing WREDUCE pass (reducing word size of cells).
+Removed top 4 bits (of 20) from port B of cell systolic_2x2.$flatten\pe00.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3 ($add).
+Removed top 4 bits (of 20) from port B of cell systolic_2x2.$flatten\pe01.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3 ($add).
+Removed top 4 bits (of 20) from port B of cell systolic_2x2.$flatten\pe10.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3 ($add).
+Removed top 4 bits (of 20) from port B of cell systolic_2x2.$flatten\pe11.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3 ($add).
+
+57. Executing PEEPOPT pass (run peephole optimizers).
+
+58. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+
+59. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module systolic_2x2:
+  creating $macc model for $flatten\pe00.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3 ($add).
+  creating $macc model for $flatten\pe00.$mul$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:14$1 ($mul).
+  creating $macc model for $flatten\pe01.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3 ($add).
+  creating $macc model for $flatten\pe01.$mul$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:14$1 ($mul).
+  creating $macc model for $flatten\pe10.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3 ($add).
+  creating $macc model for $flatten\pe10.$mul$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:14$1 ($mul).
+  creating $macc model for $flatten\pe11.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3 ($add).
+  creating $macc model for $flatten\pe11.$mul$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:14$1 ($mul).
+  creating $alu model for $macc $flatten\pe11.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3.
+  creating $alu model for $macc $flatten\pe10.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3.
+  creating $alu model for $macc $flatten\pe01.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3.
+  creating $alu model for $macc $flatten\pe00.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3.
+  creating $macc cell for $flatten\pe01.$mul$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:14$1: $auto$alumacc.cc:365:replace_macc$31
+  creating $macc cell for $flatten\pe10.$mul$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:14$1: $auto$alumacc.cc:365:replace_macc$32
+  creating $macc cell for $flatten\pe00.$mul$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:14$1: $auto$alumacc.cc:365:replace_macc$33
+  creating $macc cell for $flatten\pe11.$mul$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:14$1: $auto$alumacc.cc:365:replace_macc$34
+  creating $alu cell for $flatten\pe00.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3: $auto$alumacc.cc:485:replace_alu$35
+  creating $alu cell for $flatten\pe01.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3: $auto$alumacc.cc:485:replace_alu$38
+  creating $alu cell for $flatten\pe10.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3: $auto$alumacc.cc:485:replace_alu$41
+  creating $alu cell for $flatten\pe11.$add$/Users/sachinbhatgopalakrishna/systolic_2x2_array/rtl/mac_pe.v:28$3: $auto$alumacc.cc:485:replace_alu$44
+  created 4 $alu and 4 $macc cells.
+
+60. Executing SHARE pass (SAT-based resource sharing).
+
+61. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+62. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+63. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_2x2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+64. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_2x2.
+Performed a total of 0 changes.
+
+65. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+66. Executing OPT_DFF pass (perform DFF optimizations).
+
+67. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+
+68. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+69. Executing MEMORY pass.
+
+69.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+69.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+69.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+69.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+69.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+69.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+
+69.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+69.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+69.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+
+69.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+70. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+
+71. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+72. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+73. Executing OPT_DFF pass (perform DFF optimizations).
+
+74. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+
+75. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+76. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+77. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+78. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_2x2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+79. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_2x2.
+Performed a total of 0 changes.
+
+80. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+81. Executing OPT_SHARE pass.
+
+82. Executing OPT_DFF pass (perform DFF optimizations).
+
+83. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+
+84. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+85. Executing TECHMAP pass (map to technology primitives).
+
+85.1. Executing Verilog-2005 frontend: /nix/store/scy95sfzwzwi1hdv612j5wars1qbqxzy-yosys/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/nix/store/scy95sfzwzwi1hdv612j5wars1qbqxzy-yosys/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+85.2. Continuing TECHMAP pass.
+Using extmapper maccmap for cells of type $macc.
+  add \pe00.a_out * \b1_in (8x8 bits, signed)
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$743ee5cec06d810a0663fb1b806f0a75035616ec\_90_alu for cells of type $alu.
+  add \pe10.a_out * \pe01.b_out (8x8 bits, signed)
+  add \a1_in * \pe00.b_out (8x8 bits, signed)
+  add \a0_in * \b0_in (8x8 bits, signed)
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1248 debug messages>
+
+86. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+<suppressed ~1167 debug messages>
+
+87. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+<suppressed ~1275 debug messages>
+Removed a total of 425 cells.
+
+88. Executing OPT_DFF pass (perform DFF optimizations).
+
+89. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+Removed 251 unused cells and 601 unused wires.
+<suppressed ~252 debug messages>
+
+90. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+91. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+92. Executing OPT_DFF pass (perform DFF optimizations).
+
+93. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+
+94. Executing ABC pass (technology mapping using ABC).
+
+94.1. Extracting gate netlist of module `\systolic_2x2' to `<abc-temp-dir>/input.blif'..
+Extracted 2341 gates and 2486 wires to a netlist network with 145 inputs and 80 outputs.
+
+94.1.1. Executing ABC.
+Running ABC command: "/nix/store/phqj1s9mbl39v05b4yxz6vvr8lyxvas1-yosys-abc/bin/abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+94.1.2. Re-integrating ABC results.
+ABC RESULTS:              NAND cells:      123
+ABC RESULTS:               AND cells:      180
+ABC RESULTS:              XNOR cells:      150
+ABC RESULTS:               NOT cells:      123
+ABC RESULTS:                OR cells:      275
+ABC RESULTS:             ORNOT cells:       87
+ABC RESULTS:               NOR cells:      115
+ABC RESULTS:            ANDNOT cells:      708
+ABC RESULTS:               XOR cells:      591
+ABC RESULTS:               MUX cells:       80
+ABC RESULTS:        internal signals:     2261
+ABC RESULTS:           input signals:      145
+ABC RESULTS:          output signals:       80
+Removing temp directory.
+
+95. Executing OPT pass (performing simple optimizations).
+
+95.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+95.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+95.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+95.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+Removed 0 unused cells and 680 unused wires.
+<suppressed ~9 debug messages>
+
+95.5. Finished fast OPT passes.
+
+96. Executing HIERARCHY pass (managing design hierarchy).
+
+96.1. Analyzing design hierarchy..
+Top module:  \systolic_2x2
+
+96.2. Analyzing design hierarchy..
+Top module:  \systolic_2x2
+Removed 0 unused modules.
+
+97. Executing CHECK pass (checking for obvious problems).
+Checking module systolic_2x2...
+Found and reported 0 problems.
+
+98. Printing statistics.
+
+=== systolic_2x2 ===
+
+   Number of wires:               2475
+   Number of wire bits:           2767
+   Number of public wires:          43
+   Number of public wire bits:     335
+   Number of ports:                 11
+   Number of port bits:            115
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2548
+     $_ANDNOT_                     708
+     $_AND_                        180
+     $_MUX_                         80
+     $_NAND_                       123
+     $_NOR_                        115
+     $_NOT_                        123
+     $_ORNOT_                       87
+     $_OR_                         275
+     $_SDFF_PP0_                   112
+     $_XNOR_                       150
+     $_XOR_                        591
+     $scopeinfo                      4
+
+99. Generating Graphviz representation of design.
+Writing dot description to `/Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_2026-12-02_18-42-58/06-yosys-synthesis/primitive_techmap.dot'.
+Dumping module systolic_2x2 to page 1.
+
+100. Executing OPT pass (performing simple optimizations).
+
+100.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+100.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+100.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_2x2..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+100.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_2x2.
+Performed a total of 0 changes.
+
+100.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_2x2'.
+Removed a total of 0 cells.
+
+100.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+100.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+
+100.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_2x2.
+
+100.9. Finished OPT passes. (There is nothing left to do.)
+
+101. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+Removed 4 unused cells and 28 unused wires.
+<suppressed ~32 debug messages>
+{
+   "creator": "Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)",
+   "invocation": "stat -json -liberty /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_2026-12-02_18-42-58/tmp/3712ff8a9ede4a4683f94e9b7921fc04.lib ",
+   "modules": {
+      "\\systolic_2x2": {
+         "num_wires":         2447,
+         "num_wire_bits":     2579,
+         "num_pub_wires":     15,
+         "num_pub_wire_bits": 147,
+         "num_ports":         11,
+         "num_port_bits":     115,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2544,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 708,
+            "$_AND_": 180,
+            "$_MUX_": 80,
+            "$_NAND_": 123,
+            "$_NOR_": 115,
+            "$_NOT_": 123,
+            "$_ORNOT_": 87,
+            "$_OR_": 275,
+            "$_SDFF_PP0_": 112,
+            "$_XNOR_": 150,
+            "$_XOR_": 591
+         }
+      }
+   },
+      "design": {
+         "num_wires":         2447,
+         "num_wire_bits":     2579,
+         "num_pub_wires":     15,
+         "num_pub_wire_bits": 147,
+         "num_ports":         11,
+         "num_port_bits":     115,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2544,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 708,
+            "$_AND_": 180,
+            "$_MUX_": 80,
+            "$_NAND_": 123,
+            "$_NOR_": 115,
+            "$_NOT_": 123,
+            "$_ORNOT_": 87,
+            "$_OR_": 275,
+            "$_SDFF_PP0_": 112,
+            "$_XNOR_": 150,
+            "$_XOR_": 591
+         }
+      }
+}
+
+102. Printing statistics.
+
+=== systolic_2x2 ===
+
+   Number of wires:               2447
+   Number of wire bits:           2579
+   Number of public wires:          15
+   Number of public wire bits:     147
+   Number of ports:                 11
+   Number of port bits:            115
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2544
+     $_ANDNOT_                     708
+     $_AND_                        180
+     $_MUX_                         80
+     $_NAND_                       123
+     $_NOR_                        115
+     $_NOT_                        123
+     $_ORNOT_                       87
+     $_OR_                         275
+     $_SDFF_PP0_                   112
+     $_XNOR_                       150
+     $_XOR_                        591
+
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+   Area for cell type $_SDFF_PP0_ is unknown!
+
+[INFO] Applying tri-state buffer mapping from '/Users/sachinbhatgopalakrishna/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v'…
+
+103. Executing TECHMAP pass (map to technology primitives).
+
+103.1. Executing Verilog-2005 frontend: /Users/sachinbhatgopalakrishna/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v
+Parsing Verilog input from `/Users/sachinbhatgopalakrishna/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v' to AST representation.
+Generating RTLIL representation for module `\$_TBUF_'.
+Successfully finished Verilog frontend.
+
+103.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+104. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+[INFO] Applying latch mapping from '/Users/sachinbhatgopalakrishna/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v'…
+
+105. Executing TECHMAP pass (map to technology primitives).
+
+105.1. Executing Verilog-2005 frontend: /Users/sachinbhatgopalakrishna/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v
+Parsing Verilog input from `/Users/sachinbhatgopalakrishna/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DLATCH_P_'.
+Generating RTLIL representation for module `\$_DLATCH_N_'.
+Successfully finished Verilog frontend.
+
+105.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+106. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+107. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_2 (noninv, pins=3, area=21.27) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__dfbbn_2 (noninv, pins=6, area=35.03) is a direct match for cell type $_DFFSR_NNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_2 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_2 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    \sky130_fd_sc_hd__dfbbn_2 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    unmapped dff cell: $_DFFSR_PNN_
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+107.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\systolic_2x2':
+  mapped 112 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_2 cells.
+{
+   "creator": "Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)",
+   "invocation": "stat -json -liberty /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_2026-12-02_18-42-58/tmp/3712ff8a9ede4a4683f94e9b7921fc04.lib ",
+   "modules": {
+      "\\systolic_2x2": {
+         "num_wires":         2559,
+         "num_wire_bits":     2691,
+         "num_pub_wires":     15,
+         "num_pub_wire_bits": 147,
+         "num_ports":         11,
+         "num_port_bits":     115,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2656,
+         "area":              2382.284800,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 708,
+            "$_AND_": 180,
+            "$_MUX_": 192,
+            "$_NAND_": 123,
+            "$_NOR_": 115,
+            "$_NOT_": 123,
+            "$_ORNOT_": 87,
+            "$_OR_": 275,
+            "$_XNOR_": 150,
+            "$_XOR_": 591,
+            "sky130_fd_sc_hd__dfxtp_2": 112
+         }
+      }
+   },
+      "design": {
+         "num_wires":         2559,
+         "num_wire_bits":     2691,
+         "num_pub_wires":     15,
+         "num_pub_wire_bits": 147,
+         "num_ports":         11,
+         "num_port_bits":     115,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2656,
+         "area":              2382.284800,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 708,
+            "$_AND_": 180,
+            "$_MUX_": 192,
+            "$_NAND_": 123,
+            "$_NOR_": 115,
+            "$_NOT_": 123,
+            "$_ORNOT_": 87,
+            "$_OR_": 275,
+            "$_XNOR_": 150,
+            "$_XOR_": 591,
+            "sky130_fd_sc_hd__dfxtp_2": 112
+         }
+      }
+}
+
+108. Printing statistics.
+
+=== systolic_2x2 ===
+
+   Number of wires:               2559
+   Number of wire bits:           2691
+   Number of public wires:          15
+   Number of public wire bits:     147
+   Number of ports:                 11
+   Number of port bits:            115
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2656
+     $_ANDNOT_                     708
+     $_AND_                        180
+     $_MUX_                        192
+     $_NAND_                       123
+     $_NOR_                        115
+     $_NOT_                        123
+     $_ORNOT_                       87
+     $_OR_                         275
+     $_XNOR_                       150
+     $_XOR_                        591
+     sky130_fd_sc_hd__dfxtp_2      112
+
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+
+   Chip area for module '\systolic_2x2': 2382.284800
+     of which used for sequential elements: 2382.284800 (100.00%)
+
+[INFO] Using generated ABC script '/Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_2026-12-02_18-42-58/06-yosys-synthesis/AREA_0.abc'…
+
+109. Executing ABC pass (technology mapping using ABC).
+
+109.1. Extracting gate netlist of module `\systolic_2x2' to `/tmp/yosys-abc-3iQr00/input.blif'..
+Extracted 2544 gates and 2691 wires to a netlist network with 146 inputs and 112 outputs.
+
+109.1.1. Executing ABC.
+Running ABC command: "/nix/store/phqj1s9mbl39v05b4yxz6vvr8lyxvas1-yosys-abc/bin/abc" -s -f /tmp/yosys-abc-3iQr00/abc.script 2>&1
+ABC: ABC command line: "source /tmp/yosys-abc-3iQr00/abc.script".
+ABC: 
+ABC: + read_blif /tmp/yosys-abc-3iQr00/input.blif 
+ABC: + read_lib -w /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_2026-12-02_18-42-58/tmp/3712ff8a9ede4a4683f94e9b7921fc04.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.02 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_2026-12-02_18-42-58/tmp/3712ff8a9ede4a4683f94e9b7921fc04.lib" has 175 cells (17 skipped: 14 seq; 3 tri-state; 0 no func; 0 dont_use).  Time =     0.03 sec
+ABC: Memory =    9.54 MB. Time =     0.03 sec
+ABC: Warning: Detected 2 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + read_constr -v /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_2026-12-02_18-42-58/06-yosys-synthesis/synthesis.abc.sdc 
+ABC: Setting driving cell to be "sky130_fd_sc_hd__inv_2/Y".
+ABC: Setting output load to be 33.442001.
+ABC: + source /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_2026-12-02_18-42-58/06-yosys-synthesis/AREA_0.abc 
+ABC: Error: The network is combinational.
+ABC: Cannot find the default PI driving cell (sky130_fd_sc_hd__inv_2/Y) in the library.
+ABC: WireLoad = "none"  Gates =   2097 (  2.1 %)   Cap = 10.6 ff (  1.4 %)   Area =    20066.75 ( 95.3 %)   Delay =  6645.15 ps  (  1.4 %)               
+ABC: Path  0 --      12 : 0   16 pi                        A =   0.00  Df =   0.0   -0.0 ps  S =   0.0 ps  Cin =  0.0 ff  Cout =  43.1 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --     885 : 4    3 sky130_fd_sc_hd__and4_2   A =  10.01  Df = 226.5   -3.2 ps  S =  78.4 ps  Cin =  1.5 ff  Cout =   8.2 ff  Cmax = 300.3 ff  G =  513  
+ABC: Path  2 --     887 : 3    2 sky130_fd_sc_hd__or3_2    A =   7.51  Df = 689.1 -308.7 ps  S =  91.4 ps  Cin =  1.5 ff  Cout =   6.9 ff  Cmax = 310.4 ff  G =  441  
+ABC: Path  3 --     891 : 3    3 sky130_fd_sc_hd__a21o_2   A =   8.76  Df = 909.3 -368.7 ps  S =  61.7 ps  Cin =  2.4 ff  Cout =   9.6 ff  Cmax = 309.5 ff  G =  390  
+ABC: Path  4 --     934 : 3    2 sky130_fd_sc_hd__a21bo_2  A =  10.01  Df =1130.6 -432.4 ps  S =  55.7 ps  Cin =  2.0 ff  Cout =   7.3 ff  Cmax = 288.4 ff  G =  338  
+ABC: Path  5 --     936 : 3    3 sky130_fd_sc_hd__a21o_2   A =   8.76  Df =1337.0 -398.0 ps  S =  69.6 ps  Cin =  2.4 ff  Cout =  11.4 ff  Cmax = 309.5 ff  G =  461  
+ABC: Path  6 --     937 : 3    2 sky130_fd_sc_hd__and3_2   A =   7.51  Df =1556.1 -109.2 ps  S =  64.5 ps  Cin =  1.5 ff  Cout =   7.2 ff  Cmax = 309.5 ff  G =  454  
+ABC: Path  7 --     941 : 4    2 sky130_fd_sc_hd__o211a_2  A =  10.01  Df =1819.1 -131.6 ps  S =  59.5 ps  Cin =  2.4 ff  Cout =   6.0 ff  Cmax = 268.3 ff  G =  239  
+ABC: Path  8 --     942 : 4    3 sky130_fd_sc_hd__or4_2    A =   8.76  Df =2387.5 -308.7 ps  S = 122.7 ps  Cin =  1.5 ff  Cout =   8.3 ff  Cmax = 310.4 ff  G =  535  
+ABC: Path  9 --     956 : 3    5 sky130_fd_sc_hd__a21bo_2  A =  10.01  Df =2665.8 -178.7 ps  S = 115.6 ps  Cin =  2.0 ff  Cout =  19.3 ff  Cmax = 288.4 ff  G =  907  
+ABC: Path 10 --    1042 : 5    3 sky130_fd_sc_hd__o2111a_2 A =  12.51  Df =2909.9 -134.9 ps  S =  76.2 ps  Cin =  2.4 ff  Cout =   9.4 ff  Cmax = 299.4 ff  G =  377  
+ABC: Path 11 --    1209 : 4    2 sky130_fd_sc_hd__a211oi_2 A =  12.51  Df =2974.8   -2.2 ps  S = 165.9 ps  Cin =  4.4 ff  Cout =   4.2 ff  Cmax =  88.8 ff  G =   91  
+ABC: Path 12 --    1213 : 3    3 sky130_fd_sc_hd__or3_2    A =   7.51  Df =3447.3 -316.0 ps  S =  93.7 ps  Cin =  1.5 ff  Cout =   7.6 ff  Cmax = 310.4 ff  G =  487  
+ABC: Path 13 --    1216 : 3    4 sky130_fd_sc_hd__and3_2   A =   7.51  Df =3677.1 -316.0 ps  S =  73.1 ps  Cin =  1.5 ff  Cout =   9.2 ff  Cmax = 309.5 ff  G =  591  
+ABC: Path 14 --    1278 : 4    1 sky130_fd_sc_hd__or4_2    A =   8.76  Df =4323.4 -443.4 ps  S =  95.3 ps  Cin =  1.5 ff  Cout =   2.5 ff  Cmax = 310.4 ff  G =  154  
+ABC: Path 15 --    1280 : 4    3 sky130_fd_sc_hd__o31a_2   A =  10.01  Df =4654.6 -604.0 ps  S =  84.1 ps  Cin =  2.3 ff  Cout =  12.3 ff  Cmax = 285.7 ff  G =  510  
+ABC: Path 16 --    1302 : 5    2 sky130_fd_sc_hd__a311o_2  A =  11.26  Df =5034.5 -571.8 ps  S =  63.8 ps  Cin =  2.3 ff  Cout =   6.5 ff  Cmax = 298.5 ff  G =  272  
+ABC: Path 17 --    1303 : 2    4 sky130_fd_sc_hd__or2_2    A =   6.26  Df =5353.1 -749.5 ps  S =  85.3 ps  Cin =  1.5 ff  Cout =  13.9 ff  Cmax = 299.4 ff  G =  924  
+ABC: Path 18 --    1310 : 4    2 sky130_fd_sc_hd__a2bb2o_2 A =  11.26  Df =5604.2 -838.7 ps  S =  49.3 ps  Cin =  1.7 ff  Cout =   4.9 ff  Cmax = 300.3 ff  G =  270  
+ABC: Path 19 --    1318 : 3    3 sky130_fd_sc_hd__a21o_2   A =   8.76  Df =5835.7 -925.3 ps  S =  69.5 ps  Cin =  2.4 ff  Cout =  11.4 ff  Cmax = 309.5 ff  G =  463  
+ABC: Path 20 --    1323 : 3    1 sky130_fd_sc_hd__and3_2   A =   7.51  Df =6023.8 -948.2 ps  S =  41.9 ps  Cin =  1.5 ff  Cout =   2.5 ff  Cmax = 309.5 ff  G =  158  
+ABC: Path 21 --    1325 : 4    1 sky130_fd_sc_hd__o31a_2   A =  10.01  Df =6342.3 -255.1 ps  S =  55.7 ps  Cin =  2.3 ff  Cout =   4.7 ff  Cmax = 285.7 ff  G =  189  
+ABC: Path 22 --    1326 : 2    1 sky130_fd_sc_hd__nor2_2   A =   6.26  Df =6645.2 -475.9 ps  S = 373.4 ps  Cin =  4.4 ff  Cout =  33.4 ff  Cmax = 141.9 ff  G =  756  
+ABC: Start-point = pi11 (\a0_in [3]).  End-point = po63 ($auto$rtlil.cc:2739:MuxGate$7351).
+ABC: netlist                       : i/o =  146/  112  lat =    0  nd =  2097  edge =   5850  area =20070.50  delay =22.00  lev = 22
+ABC: + write_blif /tmp/yosys-abc-3iQr00/output.blif 
+
+109.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o2111ai_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o311a_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nor4_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o32a_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a32o_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2o_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a221o_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a311o_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a41o_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a41oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and4bb_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o2111a_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2ai_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nand4_2 cells:       23
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_2 cells:       21
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_2 cells:       25
+ABC RESULTS:   sky130_fd_sc_hd__or3_2 cells:       29
+ABC RESULTS:   sky130_fd_sc_hd__a22o_2 cells:       48
+ABC RESULTS:   sky130_fd_sc_hd__o22a_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_2 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__and4_2 cells:       46
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_2 cells:       27
+ABC RESULTS:   sky130_fd_sc_hd__nand3_2 cells:      127
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__inv_2 cells:       45
+ABC RESULTS:   sky130_fd_sc_hd__and4b_2 cells:       28
+ABC RESULTS:   sky130_fd_sc_hd__nor3_2 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_2 cells:       60
+ABC RESULTS:   sky130_fd_sc_hd__o221a_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__or3b_2 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__o21ba_2 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__or4_2 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__and2b_2 cells:       34
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_2 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__o211a_2 cells:       58
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2a_2 cells:       36
+ABC RESULTS:   sky130_fd_sc_hd__and2_2 cells:      113
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_2 cells:       20
+ABC RESULTS:   sky130_fd_sc_hd__xor2_2 cells:       85
+ABC RESULTS:   sky130_fd_sc_hd__a211o_2 cells:       24
+ABC RESULTS:   sky130_fd_sc_hd__a2111o_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o21a_2 cells:       51
+ABC RESULTS:   sky130_fd_sc_hd__a21bo_2 cells:       54
+ABC RESULTS:   sky130_fd_sc_hd__or2_2 cells:       69
+ABC RESULTS:   sky130_fd_sc_hd__nand2_2 cells:      181
+ABC RESULTS:   sky130_fd_sc_hd__a21o_2 cells:      197
+ABC RESULTS:   sky130_fd_sc_hd__a31o_2 cells:       37
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_2 cells:       41
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_2 cells:      162
+ABC RESULTS:   sky130_fd_sc_hd__and3_2 cells:       92
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_2 cells:      100
+ABC RESULTS:   sky130_fd_sc_hd__o31a_2 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__nor2_2 cells:      130
+ABC RESULTS:        internal signals:     2433
+ABC RESULTS:           input signals:      146
+ABC RESULTS:          output signals:      112
+Removing temp directory.
+
+110. Executing SETUNDEF pass (replace undef values with defined constants).
+
+111. Executing HILOMAP pass (mapping to constant drivers).
+
+112. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+113. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_2x2..
+Removed 0 unused cells and 2690 unused wires.
+<suppressed ~1 debug messages>
+
+114. Executing INSBUF pass (insert buffer cells for connected wires).
+
+115. Executing CHECK pass (checking for obvious problems).
+Checking module systolic_2x2...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)",
+   "invocation": "stat -json -liberty /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_2026-12-02_18-42-58/tmp/3712ff8a9ede4a4683f94e9b7921fc04.lib ",
+   "modules": {
+      "\\systolic_2x2": {
+         "num_wires":         2140,
+         "num_wire_bits":     2244,
+         "num_pub_wires":     43,
+         "num_pub_wire_bits": 147,
+         "num_ports":         11,
+         "num_port_bits":     115,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2209,
+         "area":              22449.030400,
+         "num_cells_by_type": {
+            "sky130_fd_sc_hd__a2111o_2": 2,
+            "sky130_fd_sc_hd__a211o_2": 24,
+            "sky130_fd_sc_hd__a211oi_2": 25,
+            "sky130_fd_sc_hd__a21bo_2": 54,
+            "sky130_fd_sc_hd__a21boi_2": 10,
+            "sky130_fd_sc_hd__a21o_2": 197,
+            "sky130_fd_sc_hd__a21oi_2": 100,
+            "sky130_fd_sc_hd__a221o_2": 3,
+            "sky130_fd_sc_hd__a221oi_2": 1,
+            "sky130_fd_sc_hd__a22o_2": 48,
+            "sky130_fd_sc_hd__a22oi_2": 27,
+            "sky130_fd_sc_hd__a2bb2o_2": 3,
+            "sky130_fd_sc_hd__a311o_2": 3,
+            "sky130_fd_sc_hd__a31o_2": 37,
+            "sky130_fd_sc_hd__a31oi_2": 2,
+            "sky130_fd_sc_hd__a32o_2": 2,
+            "sky130_fd_sc_hd__a41o_2": 2,
+            "sky130_fd_sc_hd__a41oi_2": 1,
+            "sky130_fd_sc_hd__and2_2": 113,
+            "sky130_fd_sc_hd__and2b_2": 34,
+            "sky130_fd_sc_hd__and3_2": 92,
+            "sky130_fd_sc_hd__and4_2": 46,
+            "sky130_fd_sc_hd__and4b_2": 28,
+            "sky130_fd_sc_hd__and4bb_2": 4,
+            "sky130_fd_sc_hd__dfxtp_2": 112,
+            "sky130_fd_sc_hd__inv_2": 45,
+            "sky130_fd_sc_hd__mux2_1": 12,
+            "sky130_fd_sc_hd__nand2_2": 181,
+            "sky130_fd_sc_hd__nand2b_2": 41,
+            "sky130_fd_sc_hd__nand3_2": 127,
+            "sky130_fd_sc_hd__nand3b_2": 4,
+            "sky130_fd_sc_hd__nand4_2": 23,
+            "sky130_fd_sc_hd__nor2_2": 130,
+            "sky130_fd_sc_hd__nor3_2": 14,
+            "sky130_fd_sc_hd__nor3b_2": 4,
+            "sky130_fd_sc_hd__nor4_2": 1,
+            "sky130_fd_sc_hd__o2111a_2": 2,
+            "sky130_fd_sc_hd__o2111ai_2": 1,
+            "sky130_fd_sc_hd__o211a_2": 58,
+            "sky130_fd_sc_hd__o211ai_2": 21,
+            "sky130_fd_sc_hd__o21a_2": 51,
+            "sky130_fd_sc_hd__o21ai_2": 60,
+            "sky130_fd_sc_hd__o21ba_2": 14,
+            "sky130_fd_sc_hd__o21bai_2": 20,
+            "sky130_fd_sc_hd__o221a_2": 4,
+            "sky130_fd_sc_hd__o22a_2": 2,
+            "sky130_fd_sc_hd__o22ai_2": 5,
+            "sky130_fd_sc_hd__o2bb2a_2": 36,
+            "sky130_fd_sc_hd__o2bb2ai_2": 3,
+            "sky130_fd_sc_hd__o311a_2": 4,
+            "sky130_fd_sc_hd__o31a_2": 7,
+            "sky130_fd_sc_hd__o31ai_2": 4,
+            "sky130_fd_sc_hd__o32a_2": 2,
+            "sky130_fd_sc_hd__or2_2": 69,
+            "sky130_fd_sc_hd__or3_2": 29,
+            "sky130_fd_sc_hd__or3b_2": 12,
+            "sky130_fd_sc_hd__or4_2": 6,
+            "sky130_fd_sc_hd__xnor2_2": 162,
+            "sky130_fd_sc_hd__xor2_2": 85
+         }
+      }
+   },
+      "design": {
+         "num_wires":         2140,
+         "num_wire_bits":     2244,
+         "num_pub_wires":     43,
+         "num_pub_wire_bits": 147,
+         "num_ports":         11,
+         "num_port_bits":     115,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2209,
+         "area":              22449.030400,
+         "num_cells_by_type": {
+            "sky130_fd_sc_hd__a2111o_2": 2,
+            "sky130_fd_sc_hd__a211o_2": 24,
+            "sky130_fd_sc_hd__a211oi_2": 25,
+            "sky130_fd_sc_hd__a21bo_2": 54,
+            "sky130_fd_sc_hd__a21boi_2": 10,
+            "sky130_fd_sc_hd__a21o_2": 197,
+            "sky130_fd_sc_hd__a21oi_2": 100,
+            "sky130_fd_sc_hd__a221o_2": 3,
+            "sky130_fd_sc_hd__a221oi_2": 1,
+            "sky130_fd_sc_hd__a22o_2": 48,
+            "sky130_fd_sc_hd__a22oi_2": 27,
+            "sky130_fd_sc_hd__a2bb2o_2": 3,
+            "sky130_fd_sc_hd__a311o_2": 3,
+            "sky130_fd_sc_hd__a31o_2": 37,
+            "sky130_fd_sc_hd__a31oi_2": 2,
+            "sky130_fd_sc_hd__a32o_2": 2,
+            "sky130_fd_sc_hd__a41o_2": 2,
+            "sky130_fd_sc_hd__a41oi_2": 1,
+            "sky130_fd_sc_hd__and2_2": 113,
+            "sky130_fd_sc_hd__and2b_2": 34,
+            "sky130_fd_sc_hd__and3_2": 92,
+            "sky130_fd_sc_hd__and4_2": 46,
+            "sky130_fd_sc_hd__and4b_2": 28,
+            "sky130_fd_sc_hd__and4bb_2": 4,
+            "sky130_fd_sc_hd__dfxtp_2": 112,
+            "sky130_fd_sc_hd__inv_2": 45,
+            "sky130_fd_sc_hd__mux2_1": 12,
+            "sky130_fd_sc_hd__nand2_2": 181,
+            "sky130_fd_sc_hd__nand2b_2": 41,
+            "sky130_fd_sc_hd__nand3_2": 127,
+            "sky130_fd_sc_hd__nand3b_2": 4,
+            "sky130_fd_sc_hd__nand4_2": 23,
+            "sky130_fd_sc_hd__nor2_2": 130,
+            "sky130_fd_sc_hd__nor3_2": 14,
+            "sky130_fd_sc_hd__nor3b_2": 4,
+            "sky130_fd_sc_hd__nor4_2": 1,
+            "sky130_fd_sc_hd__o2111a_2": 2,
+            "sky130_fd_sc_hd__o2111ai_2": 1,
+            "sky130_fd_sc_hd__o211a_2": 58,
+            "sky130_fd_sc_hd__o211ai_2": 21,
+            "sky130_fd_sc_hd__o21a_2": 51,
+            "sky130_fd_sc_hd__o21ai_2": 60,
+            "sky130_fd_sc_hd__o21ba_2": 14,
+            "sky130_fd_sc_hd__o21bai_2": 20,
+            "sky130_fd_sc_hd__o221a_2": 4,
+            "sky130_fd_sc_hd__o22a_2": 2,
+            "sky130_fd_sc_hd__o22ai_2": 5,
+            "sky130_fd_sc_hd__o2bb2a_2": 36,
+            "sky130_fd_sc_hd__o2bb2ai_2": 3,
+            "sky130_fd_sc_hd__o311a_2": 4,
+            "sky130_fd_sc_hd__o31a_2": 7,
+            "sky130_fd_sc_hd__o31ai_2": 4,
+            "sky130_fd_sc_hd__o32a_2": 2,
+            "sky130_fd_sc_hd__or2_2": 69,
+            "sky130_fd_sc_hd__or3_2": 29,
+            "sky130_fd_sc_hd__or3b_2": 12,
+            "sky130_fd_sc_hd__or4_2": 6,
+            "sky130_fd_sc_hd__xnor2_2": 162,
+            "sky130_fd_sc_hd__xor2_2": 85
+         }
+      }
+}
+
+116. Printing statistics.
+
+=== systolic_2x2 ===
+
+   Number of wires:               2140
+   Number of wire bits:           2244
+   Number of public wires:          43
+   Number of public wire bits:     147
+   Number of ports:                 11
+   Number of port bits:            115
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2209
+     sky130_fd_sc_hd__a2111o_2       2
+     sky130_fd_sc_hd__a211o_2       24
+     sky130_fd_sc_hd__a211oi_2      25
+     sky130_fd_sc_hd__a21bo_2       54
+     sky130_fd_sc_hd__a21boi_2      10
+     sky130_fd_sc_hd__a21o_2       197
+     sky130_fd_sc_hd__a21oi_2      100
+     sky130_fd_sc_hd__a221o_2        3
+     sky130_fd_sc_hd__a221oi_2       1
+     sky130_fd_sc_hd__a22o_2        48
+     sky130_fd_sc_hd__a22oi_2       27
+     sky130_fd_sc_hd__a2bb2o_2       3
+     sky130_fd_sc_hd__a311o_2        3
+     sky130_fd_sc_hd__a31o_2        37
+     sky130_fd_sc_hd__a31oi_2        2
+     sky130_fd_sc_hd__a32o_2         2
+     sky130_fd_sc_hd__a41o_2         2
+     sky130_fd_sc_hd__a41oi_2        1
+     sky130_fd_sc_hd__and2_2       113
+     sky130_fd_sc_hd__and2b_2       34
+     sky130_fd_sc_hd__and3_2        92
+     sky130_fd_sc_hd__and4_2        46
+     sky130_fd_sc_hd__and4b_2       28
+     sky130_fd_sc_hd__and4bb_2       4
+     sky130_fd_sc_hd__dfxtp_2      112
+     sky130_fd_sc_hd__inv_2         45
+     sky130_fd_sc_hd__mux2_1        12
+     sky130_fd_sc_hd__nand2_2      181
+     sky130_fd_sc_hd__nand2b_2      41
+     sky130_fd_sc_hd__nand3_2      127
+     sky130_fd_sc_hd__nand3b_2       4
+     sky130_fd_sc_hd__nand4_2       23
+     sky130_fd_sc_hd__nor2_2       130
+     sky130_fd_sc_hd__nor3_2        14
+     sky130_fd_sc_hd__nor3b_2        4
+     sky130_fd_sc_hd__nor4_2         1
+     sky130_fd_sc_hd__o2111a_2       2
+     sky130_fd_sc_hd__o2111ai_2      1
+     sky130_fd_sc_hd__o211a_2       58
+     sky130_fd_sc_hd__o211ai_2      21
+     sky130_fd_sc_hd__o21a_2        51
+     sky130_fd_sc_hd__o21ai_2       60
+     sky130_fd_sc_hd__o21ba_2       14
+     sky130_fd_sc_hd__o21bai_2      20
+     sky130_fd_sc_hd__o221a_2        4
+     sky130_fd_sc_hd__o22a_2         2
+     sky130_fd_sc_hd__o22ai_2        5
+     sky130_fd_sc_hd__o2bb2a_2      36
+     sky130_fd_sc_hd__o2bb2ai_2      3
+     sky130_fd_sc_hd__o311a_2        4
+     sky130_fd_sc_hd__o31a_2         7
+     sky130_fd_sc_hd__o31ai_2        4
+     sky130_fd_sc_hd__o32a_2         2
+     sky130_fd_sc_hd__or2_2         69
+     sky130_fd_sc_hd__or3_2         29
+     sky130_fd_sc_hd__or3b_2        12
+     sky130_fd_sc_hd__or4_2          6
+     sky130_fd_sc_hd__xnor2_2      162
+     sky130_fd_sc_hd__xor2_2        85
+
+   Chip area for module '\systolic_2x2': 22449.030400
+     of which used for sequential elements: 2382.284800 (10.61%)
+
+117. Executing Verilog backend.
+Dumping module `\systolic_2x2'.
+
+118. Executing JSON backend.

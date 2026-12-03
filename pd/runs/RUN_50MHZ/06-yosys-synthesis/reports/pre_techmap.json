@@ -1,0 +1,57 @@
+{
+   "creator": "Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)",
+   "invocation": "stat -json -liberty /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_2026-12-02_18-42-58/tmp/3712ff8a9ede4a4683f94e9b7921fc04.lib ",
+   "modules": {
+      "\\systolic_2x2": {
+         "num_wires":         2447,
+         "num_wire_bits":     2579,
+         "num_pub_wires":     15,
+         "num_pub_wire_bits": 147,
+         "num_ports":         11,
+         "num_port_bits":     115,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2544,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 708,
+            "$_AND_": 180,
+            "$_MUX_": 80,
+            "$_NAND_": 123,
+            "$_NOR_": 115,
+            "$_NOT_": 123,
+            "$_ORNOT_": 87,
+            "$_OR_": 275,
+            "$_SDFF_PP0_": 112,
+            "$_XNOR_": 150,
+            "$_XOR_": 591
+         }
+      }
+   },
+      "design": {
+         "num_wires":         2447,
+         "num_wire_bits":     2579,
+         "num_pub_wires":     15,
+         "num_pub_wire_bits": 147,
+         "num_ports":         11,
+         "num_port_bits":     115,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2544,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 708,
+            "$_AND_": 180,
+            "$_MUX_": 80,
+            "$_NAND_": 123,
+            "$_NOR_": 115,
+            "$_NOT_": 123,
+            "$_ORNOT_": 87,
+            "$_OR_": 275,
+            "$_SDFF_PP0_": 112,
+            "$_XNOR_": 150,
+            "$_XOR_": 591
+         }
+      }
+}
+

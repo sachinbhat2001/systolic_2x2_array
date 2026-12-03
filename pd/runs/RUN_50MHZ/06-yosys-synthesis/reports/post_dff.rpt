@@ -1,0 +1,40 @@
+108. Printing statistics.
+
+=== systolic_2x2 ===
+
+   Number of wires:               2559
+   Number of wire bits:           2691
+   Number of public wires:          15
+   Number of public wire bits:     147
+   Number of ports:                 11
+   Number of port bits:            115
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2656
+     $_ANDNOT_                     708
+     $_AND_                        180
+     $_MUX_                        192
+     $_NAND_                       123
+     $_NOR_                        115
+     $_NOT_                        123
+     $_ORNOT_                       87
+     $_OR_                         275
+     $_XNOR_                       150
+     $_XOR_                        591
+     sky130_fd_sc_hd__dfxtp_2      112
+
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+
+   Chip area for module '\systolic_2x2': 2382.284800
+     of which used for sequential elements: 2382.284800 (100.00%)
+

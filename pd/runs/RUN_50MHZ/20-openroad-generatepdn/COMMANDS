@@ -1,0 +1,1 @@
+openroad -exit -no_splash -metrics /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_2026-12-02_18-42-58/20-openroad-generatepdn/or_metrics_out.json /nix/store/1w8cxw9z2056v40w7cbx5bi4f0mm4gn9-python3-3.11.9-env/lib/python3.11/site-packages/librelane/scripts/openroad/pdn.tcl
