@@ -8,12 +8,14 @@ Place this file at the **repository root** as `README.md` on the `bench/systolic
 
 ```text
 systolic_2x2_array/
-├── README.md                               # Save this file here on bench/systolic-2x2-100mhz
+├── README.md                                       # Save this file here on bench/systolic-2x2-100mhz
 ├── screenshots/
 │   ├── 01_klayout_full_100mhz.png
-│   ├── 03_dfxtp_100mhz_cell.png
-│   ├── 04_inv_100mhz_cell.png
-│   └── 100mhz_mux_or_aoi_cell.png
+│   ├── 01_klayout_full_100MHz_01.png
+│   ├── 03_dfxtp_1_cell_100MHz.png
+│   ├── 04_inv_2_cell_100MHz.png
+│   ├── sky130_fd_sc_hd__ai22oi_2_100MHz.png
+│   └── sky130_fd_sc_hd__clkinv_2_100MHz.png
 └── pd/
     ├── config_100mhz.json
     └── runs/
@@ -122,10 +124,12 @@ open -a KLayout /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_10
 
 | View | Screenshot | Notes |
 | :--- | :--- | :--- |
-| Full Layout | ![100 MHz Full Layout](screenshots/01_klayout_full_100mhz.png) | Full `systolic_2x2` floorplan/die view at 100 MHz (`10 ns`) |
-| Flip-Flop Cell | ![100 MHz Flip-Flop](screenshots/03_dfxtp_100mhz_cell.png) | Sequential flip-flop (`dfxtp`) view in `sky130_fd_sc_hd` |
-| Inverter / High-Drive Cell | ![100 MHz Inverter](screenshots/04_inv_100mhz_cell.png) | Inverter / drive cell view at 100 MHz |
-| Mux / Compound Logic Cell | ![100 MHz Mux or AOI](screenshots/100mhz_mux_or_aoi_cell.png) | Replacement mux / compound gate view where `mux2_1` dropped out |
+| Full Layout (1) | ![100 MHz Full Layout](screenshots/01_klayout_full_100mhz.png) | Full `systolic_2x2` floorplan/die view at 100 MHz (`10 ns`) |
+| Full Layout (2) | ![100 MHz Full Layout Alt](screenshots/01_klayout_full_100MHz_01.png) | Secondary full-die layout capture at 100 MHz |
+| Flip-Flop Cell | ![100 MHz Flip-Flop](screenshots/03_dfxtp_1_cell_100MHz.png) | Sequential flip-flop (`dfxtp_1`) view in `sky130_fd_sc_hd` at 100 MHz |
+| Inverter Cell | ![100 MHz Inverter](screenshots/04_inv_2_cell_100MHz.png) | Inverter cell (`inv_2`) view in `sky130_fd_sc_hd` at 100 MHz |
+| Compound AOI Cell | ![100 MHz AI22OI_2](screenshots/sky130_fd_sc_hd__ai22oi_2_100MHz.png) | Compound `ai22oi_2` standard cell at 100 MHz |
+| Clock Inverter Cell | ![100 MHz CLKINv_2](screenshots/sky130_fd_sc_hd__clkinv_2_100MHz.png) | Clock inverter cell (`clkinv_2`) at 100 MHz |
 
 ## Commit & Push Workflow (`bench/systolic-2x2-100mhz`)
 
@@ -136,6 +140,6 @@ mkdir -p screenshots
 # Place this file at ./README.md and copy your 100 MHz PNGs into screenshots/
 git add README.md screenshots/ pd/runs/RUN_100MHZ/
 git status
-git commit -m "Add 100 MHz RTL-to-GDSII benchmark README and KLayout screenshots"
+git commit -m "Update 100 MHz README screenshot filenames"
 git push -u origin bench/systolic-2x2-100mhz
 ```
