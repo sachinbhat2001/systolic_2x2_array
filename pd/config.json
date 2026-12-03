@@ -6,7 +6,7 @@
   ],
   "CLOCK_PORT": "clk",
   "CLOCK_NET": "clk",
-  "CLOCK_PERIOD": 10.0,
+  "CLOCK_PERIOD": 20.0,
   "PNR_SDC_FILE": "dir::constraints.sdc",
   "SIGNOFF_SDC_FILE": "dir::constraints.sdc",
   "FP_SIZING": "relative",
