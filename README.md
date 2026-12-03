@@ -2,9 +2,7 @@
 
 End-to-end RTL-to-GDSII physical design benchmark for the `systolic_2x2` systolic array targeting **100 MHz (10 ns clock period)** on the **SkyWater 130 nm (`sky130A`)** PDK using **LibreLane v2.4.13** inside Docker on macOS on branch `bench/systolic-2x2-100mhz`, paired with **KLayout** visual layout and cell inspection.
 
-## Where to Place This File & Your Artifacts
-
-Place this file at the **repository root** as `README.md` on the `bench/systolic-2x2-100mhz` branch, and store your 100 MHz PNG captures in `screenshots/` right at the root so relative image paths resolve cleanly on this branch:
+## Repository Layout
 
 ```text
 systolic_2x2_array/
