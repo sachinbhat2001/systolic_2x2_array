@@ -1,0 +1,21 @@
+{
+  "DESIGN_NAME": "systolic_2x2",
+  "VERILOG_FILES": [
+    "dir::../rtl/mac_pe.v",
+    "dir::../rtl/systolic_2x2.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_NET": "clk",
+  "CLOCK_PERIOD": 10.0,
+  "PNR_SDC_FILE": "dir::constraints.sdc",
+  "SIGNOFF_SDC_FILE": "dir::constraints.sdc",
+  "FP_SIZING": "relative",
+  "FP_CORE_UTIL": 40,
+  "FP_ASPECT_RATIO": 1,
+  "PL_TARGET_DENSITY": 0.5,
+  "FP_PDN_VPITCH": 40,
+  "FP_PDN_HPITCH": 40,
+  "FP_PDN_VWIDTH": 1.6,
+  "FP_PDN_HWIDTH": 1.6,
+  "DIODE_INSERTION_STRATEGY": 4
+}

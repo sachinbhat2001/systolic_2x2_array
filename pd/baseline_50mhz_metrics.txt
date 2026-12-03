@@ -1,0 +1,8 @@
+design__instance__count: 4452
+design__instance__utilization: 0.406562
+design__die__area: 64132.2
+design__core__area: 56060
+timing__setup__ws: 6.156948014582558
+timing__setup__tns: 0
+timing__hold__ws: 0.3777956665551633
+timing__hold__tns: 0
