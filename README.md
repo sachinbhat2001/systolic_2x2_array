@@ -1,4 +1,4 @@
-# `systolic_2x2` RTL-to-GDSII Flow — 50 MHz (`20 ns`) Baseline (`sky130A`)
+# `systolic_2x2` RTL-to-GDSII Flow — 50 MHz (`20 ns`) Benchmark (`sky130A`)
 
 End-to-end RTL-to-GDSII physical design flow for the `systolic_2x2` systolic array targeting **50 MHz (20 ns clock period)** on the **SkyWater 130 nm (`sky130A`)** PDK using **LibreLane v2.4.13** inside Docker on macOS, paired with **KLayout** visual layout and leaf-cell inspection.
 
