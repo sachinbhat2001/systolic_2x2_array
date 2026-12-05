@@ -2,13 +2,11 @@
 
 End-to-end RTL-to-GDSII physical design flow for the `systolic_2x2` systolic array targeting **50 MHz (20 ns clock period)** on the **SkyWater 130 nm (`sky130A`)** PDK using **LibreLane v2.4.13** inside Docker on macOS, paired with **KLayout** visual layout and leaf-cell inspection.
 
-## Where to Place This File & Your Artifacts
-
-Place this file at the **repository root** as `README.md` on your **50 MHz branch**, and keep your 50 MHz PNG captures in `screenshots/` right at the root so all relative image links work directly on GitHub and locally:
+## Repository Layout
 
 ```text
 systolic_2x2_array/
-├── README.md                               # Save this file here on the 50 MHz branch
+├── README.md                               
 ├── screenshots/
 │   ├── 01_klayout_full_50mhz.png
 │   ├── 01_klayout_full_50mhz_01.png
@@ -42,7 +40,7 @@ systolic_2x2_array/
 ### 1. Clone the Repository and Checkout the 50 MHz Branch
 
 ```bash
-git clone <YOUR_REPO_URL> systolic_2x2_array
+git clone https://github.com/sachinbhat2001/systolic_2x2_array.git
 cd systolic_2x2_array
 git checkout <YOUR_50MHZ_BRANCH>
 ```
@@ -72,7 +70,7 @@ Confirm that your LibreLane configuration (`pd/config.json`) sets `"PDK": "sky13
 Execute LibreLane inside `ghcr.io/librelane/librelane:2.4.13` with the repository and `$HOME/.ciel` mounted, saving the full log to `docker_op_50mhz.txt`:
 
 ```bash
-cd /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd
+cd systolic_2x2_array/pd
 mkdir -p runs/RUN_50MHZ
 
 docker run --rm \
@@ -89,7 +87,7 @@ docker run --rm \
 Inspect the final GDSII, gate-level netlist, and log for timing, DRC, LVS, and antenna status:
 
 ```bash
-cd /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd
+cd systolic_2x2_array/pd
 
 ls -lh runs/RUN_50MHZ/final/gds/ runs/RUN_50MHZ/final/nl/
 grep -iE "error|violation|wns|tns|drc|lvs|antenna" runs/RUN_50MHZ/docker_op_50mhz.txt | tail -n 30
@@ -123,16 +121,3 @@ open -a KLayout /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_50
 | Inverter Cell | ![50 MHz Inverter](screenshots/04_inv_2_cell.png) | Inverter cell (`inv_2`) in `sky130_fd_sc_hd` |
 | Clock Inverter | ![50 MHz Clock Inverter](screenshots/sky130_fd_sc_hd__clkinv_1.png) | Clock inverter cell (`clkinv_1`) in `sky130_fd_sc_hd` |
 | 2:1 Mux Cell | ![50 MHz Mux2_1](screenshots/sky130_fd_sc_hd__mux2_1.png) | Minimum-drive 2:1 mux (`mux2_1`) present at 50 MHz |
-
-## Commit & Push Workflow (50 MHz Branch)
-
-```bash
-cd /Users/sachinbhatgopalakrishna/systolic_2x2_array
-git checkout <YOUR_50MHZ_BRANCH>
-mkdir -p screenshots
-# Place this file at ./README.md and copy your 50 MHz PNGs into screenshots/
-git add README.md screenshots/ pd/
-git status
-git commit -m "Add 50 MHz RTL-to-GDSII README and KLayout screenshots"
-git push -u origin <YOUR_50MHZ_BRANCH>
-```
