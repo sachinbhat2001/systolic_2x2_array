@@ -96,7 +96,7 @@ grep -iE "error|violation|wns|tns|drc|lvs|antenna" runs/RUN_50MHZ/docker_op_50mh
 Check multiplexer cells present in the 50 MHz netlist (including `sky130_fd_sc_hd__mux2_1`):
 
 ```bash
-cd /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd
+cd systolic_2x2_array/pd
 grep -oE '\b(sky130_fd_sc_hd__mux[a-zA-Z0-9_]+)\b' results/50mhz_final/nl/*.v runs/RUN_50MHZ/final/nl/*.v 2>/dev/null | sort | uniq -c
 ```
 
@@ -106,7 +106,7 @@ grep -oE '\b(sky130_fd_sc_hd__mux[a-zA-Z0-9_]+)\b' results/50mhz_final/nl/*.v ru
 2. **Open the 50 MHz GDS in KLayout:**
 
 ```bash
-open -a KLayout /Users/sachinbhatgopalakrishna/systolic_2x2_array/pd/runs/RUN_50MHZ/final/gds/systolic_2x2.gds
+open -a KLayout systolic_2x2_array/pd/runs/RUN_50MHZ/final/gds/systolic_2x2.gds
 ```
 
 3. **Capture Full-Die and Leaf-Cell Views:** Select `systolic_2x2` in the left **Cells** panel, set hierarchy levels (`0` to `2` or `*`), press `F2` (Zoom Fit) for full-die views, and click individual standard cells in the **Cells** panel to capture leaf-cell views into `screenshots/`.
