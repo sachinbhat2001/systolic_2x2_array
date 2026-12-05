@@ -42,7 +42,7 @@ systolic_2x2_array/
 ```bash
 git clone https://github.com/sachinbhat2001/systolic_2x2_array.git
 cd systolic_2x2_array
-git checkout <YOUR_50MHZ_BRANCH>
+git checkout bench/systolic-2x2-50mhz
 ```
 
 ### 2. Verify Docker Image and Sky130A PDK Availability
